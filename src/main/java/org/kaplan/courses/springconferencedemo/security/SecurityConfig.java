@@ -33,10 +33,12 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/", "/schedule", "/speakers", "/speakers/*", "/talks/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/schedule").permitAll()
                         // Everything else needs the right role
+                        .requestMatchers("/cfp", "/my/**").hasRole("SPEAKER")
                         .requestMatchers("/tickets/**").hasRole("ATTENDEE")
+                        .requestMatchers("/organizer/**").hasRole("ORGANIZER")
                         .anyRequest().authenticated())
                 // Our own login page, in the KaplanConf theme, instead of Spring's default one
-                .formLogin(form -> form.loginPage("/login").permitAll())
+                .formLogin(form -> form.loginPage("/login").successHandler(new OrganizerLandsOnDashboard()).permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/"));
         return http.build();
     }

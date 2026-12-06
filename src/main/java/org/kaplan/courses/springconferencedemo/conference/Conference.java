@@ -3,6 +3,7 @@ package org.kaplan.courses.springconferencedemo.conference;
 import org.springframework.data.annotation.Id;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 public record Conference(
         @Id Long id,
@@ -14,4 +15,9 @@ public record Conference(
         LocalDate endsOn,
         Instant cfpOpensAt,
         Instant cfpClosesAt) {
+
+    /** Every date and time on the site is shown in the conference's time zone. */
+    public ZoneId zone() {
+        return ZoneId.of(timeZone);
+    }
 }

@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### jte (generated in development mode) ###
+jte-classes/

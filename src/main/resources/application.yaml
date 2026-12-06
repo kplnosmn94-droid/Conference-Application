@@ -4,3 +4,7 @@ spring:
   docker:
     compose:
       lifecycle-management: start_only
+gg:
+  jte:
+    development-mode: true
+    trim-control-structures: true

@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: 'postgres:18'
+    environment:
+      - 'POSTGRES_DB=conf'
+      - 'POSTGRES_USER=postgres'
+      - 'POSTGRES_PASSWORD=postgres'
+    ports:
+      - '5433:5432' # 5432 is taken by the local Postgres.app
+    volumes:
+      # Postgres 18 keeps its data under /var/lib/postgresql (not .../data like older versions)
+      - 'postgres-data:/var/lib/postgresql'
+
+volumes:
+  postgres-data:

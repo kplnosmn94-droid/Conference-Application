@@ -18,6 +18,13 @@
 !{var links = @`
     <a href="/schedule" aria-current="${active.equals("schedule") ? "page" : null}">Schedule</a>
     <a href="/speakers" aria-current="${active.equals("speakers") ? "page" : null}">Speakers</a>
+    <a href="/cfp" aria-current="${active.equals("cfp") ? "page" : null}">Call for papers</a>
+    @if(CurrentRequest.hasRole("ORGANIZER"))
+        <a href="/organizer" aria-current="${active.equals("organizer") ? "page" : null}">Dashboard</a>
+    @endif
+    @if(user != null && user.speaker())
+        <a href="/my/submissions" aria-current="${active.equals("mine") ? "page" : null}">My submissions</a>
+    @endif
 `;}
 <!DOCTYPE html>
 <html lang="en">

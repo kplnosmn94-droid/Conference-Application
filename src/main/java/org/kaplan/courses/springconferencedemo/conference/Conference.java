@@ -20,4 +20,11 @@ public record Conference(
     public ZoneId zone() {
         return ZoneId.of(timeZone);
     }
+
+    public Cfp cfp(Instant now) {
+        if (now.isBefore(cfpOpensAt)) {
+            return Cfp.NOT_OPEN;
+        }
+        return now.isBefore(cfpClosesAt) ? Cfp.OPEN : Cfp.CLOSED;
+    }
 }

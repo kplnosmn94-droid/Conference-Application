@@ -8,6 +8,8 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.Map;
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Validator;
 
 import org.kaplan.courses.springconferencedemo.conference.Conference;
 import org.kaplan.courses.springconferencedemo.conference.ConferenceRepository;
@@ -38,6 +40,8 @@ class SampleDataLoader implements CommandLineRunner {
 
     private final JsonMapper jsonMapper;
 
+    private final Validator validator;
+
     private final Resource file;
 
     private final ConferenceRepository conferences;
@@ -50,11 +54,12 @@ class SampleDataLoader implements CommandLineRunner {
 
     private final ScheduleBreakRepository breaks;
 
-    SampleDataLoader(JsonMapper jsonMapper, @Value("classpath:data/kaplanconf-2027.json") Resource file,
+    SampleDataLoader(JsonMapper jsonMapper, Validator validator, @Value("classpath:data/kaplanconf-2027.json") Resource file,
                      ConferenceRepository conferences, SpeakerRepository speakers, SubmissionRepository submissions,
                      SessionRepository sessions, ScheduleBreakRepository breaks) {
         this.jsonMapper = jsonMapper;
         this.file = file;
+        this.validator = validator;
         this.conferences = conferences;
         this.speakers = speakers;
         this.submissions = submissions;
@@ -72,6 +77,13 @@ class SampleDataLoader implements CommandLineRunner {
 
         // The auto-configured JsonMapper already knows java.time. No modules to register.
         SampleData data = jsonMapper.readValue(file.getInputStream(), SampleData.class);
+
+        // Check the file with the same Bean Validation annotations the app uses elsewhere,
+        // before anything is saved. A missing title fails here, not halfway through the load.
+        var violations = validator.validate(data);
+        if (!violations.isEmpty()) {
+            throw new ConstraintViolationException(file.getFilename() + " has problems", violations);
+        }
 
         var c = data.conference();
         ZoneId zone = ZoneId.of(c.timeZone());

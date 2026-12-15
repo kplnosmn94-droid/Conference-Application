@@ -4,6 +4,7 @@ import org.kaplan.courses.springconferencedemo.conference.Cfp;
 import org.kaplan.courses.springconferencedemo.conference.CfpBadge;
 import org.kaplan.courses.springconferencedemo.conference.Conference;
 import org.kaplan.courses.springconferencedemo.speaker.Speaker;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -22,7 +23,7 @@ public record CfpPage(
         String closedAt,
         String replyBy) {
 
-    public Problem problem(String field) {
+    public @Nullable Problem problem(String field) {
         return problems.stream().filter(p -> field.equals(p.field())).findFirst().orElse(null);
     }
 

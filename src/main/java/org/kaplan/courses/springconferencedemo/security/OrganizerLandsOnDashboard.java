@@ -2,6 +2,7 @@ package org.kaplan.courses.springconferencedemo.security;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
 
@@ -12,7 +13,8 @@ class OrganizerLandsOnDashboard extends SavedRequestAwareAuthenticationSuccessHa
 
     @Override
     protected String determineTargetUrl(HttpServletRequest request, HttpServletResponse response,
-            Authentication authentication) {
+            @Nullable Authentication authentication) {
+        // Spring Security marks this parameter @Nullable, so NullAway makes us check it
         boolean organizer = authentication != null && authentication.getAuthorities()
                 .stream()
                 .anyMatch(authority -> "ROLE_ORGANIZER".equals(authority.getAuthority()));

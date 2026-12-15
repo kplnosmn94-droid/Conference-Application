@@ -30,14 +30,14 @@ public class Talks {
     Optional<TalkDetail> talk(Conference conference, Long id) {
         ZoneId zone = conference.zone();
         List<ScheduledTalk> talks = program.talks(conference);
-        return talks.stream().filter(t -> t.submission().id().equals(id)).findFirst().map(talk -> {
+        return talks.stream().filter(t -> t.submission().requireId().equals(id)).findFirst().map(talk -> {
             var session = talk.session();
             List<AlsoNow> alsoNow = talks.stream()
                     .filter(t -> t != talk && t.session().startsAt().equals(session.startsAt()))
-                    .map(t -> new AlsoNow(t.submission().id(), t.submission().title(), t.speaker().name(),
+                    .map(t -> new AlsoNow(t.submission().requireId(), t.submission().title(), t.speaker().name(),
                             t.submission().track(), t.session().room()))
                     .toList();
-            return new TalkDetail(conference.id(), talk.submission(), talk.speaker(),
+            return new TalkDetail(conference.requireId(), talk.submission(), talk.speaker(),
                     Times.day(session.startsAt(), zone), Times.range(session.startsAt(), session.endsAt(), zone),
                     session.startsAt().atZone(zone).toLocalDate().toString(), ISO.format(session.startsAt().atZone(zone)),
                     session.room(), alsoNow);

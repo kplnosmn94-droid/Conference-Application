@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -32,14 +33,15 @@ record SampleData(@NotNull @Valid ConferenceJson conference, @NotEmpty List<@Val
                           @NotNull LocalDateTime cfpOpensAt, @NotNull LocalDateTime cfpClosesAt) {
     }
 
-    record SpeakerJson(@NotBlank String name, @NotBlank @Email String email, String jobTitle,
-                       String company, String bio, @NotBlank String githubUsername, String avatarUrl) {
+    record SpeakerJson(@NotBlank String name, @NotBlank @Email String email, @Nullable String jobTitle,
+            @Nullable String company, @Nullable String bio, @NotBlank String githubUsername,
+            @Nullable String avatarUrl) {
     }
 
     /** A submission. It has a session once it's on the schedule. */
     record TalkJson(@NotBlank String speaker, @NotBlank String title, @NotBlank String description,
                     @NotNull Level level, @NotNull Format format, @NotNull Track track, @NotNull Status status,
-                    @NotNull LocalDateTime submittedAt, @Valid SlotJson session) {
+            @NotNull LocalDateTime submittedAt, @Nullable @Valid SlotJson session) {
     }
 
     record BreakJson(@NotBlank String label, @NotNull LocalDate day, @NotNull LocalTime starts,

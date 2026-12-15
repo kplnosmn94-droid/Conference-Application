@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 public class SignedInSpeaker {
 
     /** Demo logins that aren't a GitHub username: the organizer is Dan, the speaker is Lena. */
-    private static final Map<String, String> GITHUB_USERNAMES = Map.of("dvega", "danvega", "lenak", "lena-kowalski");
+    private static final Map<String, String> GITHUB_USERNAMES = Map.of("osman", "danvega", "lenak", "lena-kowalski");
 
     private final SpeakerRepository speakers;
 
